@@ -18,6 +18,11 @@ function validate(text: string): void {
   if (text.length !== 369) {
     throw new Error("Entry must be exactly 369 characters.");
   }
+  for (const amount of ["3 g", "60 g", "150 g", "120 g", "10 g"]) {
+    if (!text.includes(amount)) {
+      throw new Error(`Entry must include the gram amount "${amount}".`);
+    }
+  }
 }
 
 validate(entryText);
